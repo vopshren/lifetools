@@ -1,191 +1,198 @@
-<div class="responsive-link-portal">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tools | About, Contact & Policies</title>
+    
+    <style>
+        /* Base styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-  <style>
-    .responsive-link-portal {
-      --primary: #6366f1;
-      --bg-glass: rgba(30, 41, 59, 0.8);
-      --border-glass: rgba(255, 255, 255, 0.1);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      
-      /* GRID CONTAINER SETUP */
-      display: grid;
-      gap: 16px;
-      padding: 30px 16px;
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-      border-radius: 20px;
-      
-      /* MOBILE DEFAULT: 1 Column */
-      grid-template-columns: 1fr; 
-      
-      box-sizing: border-box;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden; 
-    }
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
 
-    /* Apply box-sizing to all children */
-    .responsive-link-portal *,
-    .responsive-link-portal *::before,
-    .responsive-link-portal *::after {
-      box-sizing: border-box;
-    }
+        /* Container */
+        .fancy-links-container {
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            gap: 16px;
+            
+            /* Mobile Default: 1 Column */
+            grid-template-columns: 1fr;
+        }
 
-    /* TABLET (600px and up): 2 Columns */
-    @media (min-width: 600px) {
-      .responsive-link-portal {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
+        /* Tablet: 2 Columns */
+        @media (min-width: 600px) {
+            .fancy-links-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
 
-    /* DESKTOP (900px and up): 4 Columns */
-    @media (min-width: 900px) {
-      .responsive-link-portal {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
+        /* Desktop: 4 Columns */
+        @media (min-width: 900px) {
+            .fancy-links-container {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
 
-    /* The Link Card */
-    .responsive-link-portal a.link-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 24px;
-      background: var(--bg-glass);
-      border: 1px solid var(--border-glass);
-      border-radius: 16px;
-      text-decoration: none;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-      overflow: hidden;
-      width: 100%;
-    }
+        /* The Link Card */
+        .link-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            text-decoration: none;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow: hidden;
+        }
 
-    /* Glowing effect on hover */
-    .responsive-link-portal a.link-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.4), transparent 70%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      z-index: 0;
-    }
+        /* Glowing effect on hover */
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.4), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+        }
 
-    /* Hover States */
-    .responsive-link-portal a.link-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(99, 102, 241, 0.5);
-      box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.3);
-      background: rgba(255, 255, 255, 0.08);
-    }
+        /* Hover States */
+        .link-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
 
-    .responsive-link-portal a.link-card:hover::before {
-      opacity: 1;
-    }
+        .link-card:hover::before {
+            opacity: 1;
+        }
 
-    /* Icon Container */
-    .responsive-link-portal .icon-wrapper {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 48px;
-      height: 48px;
-      background: rgba(99, 102, 241, 0.2);
-      border-radius: 12px;
-      margin-bottom: 16px;
-      color: #a5b4fc;
-      transition: all 0.3s ease;
-    }
+        /* Icon Container */
+        .icon-wrapper {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            color: #a5b4fc;
+            transition: all 0.3s ease;
+        }
 
-    .responsive-link-portal a.link-card:hover .icon-wrapper {
-      background: var(--primary);
-      color: #ffffff;
-      transform: scale(1.05);
-    }
+        .link-card:hover .icon-wrapper {
+            background: #6366f1;
+            color: #ffffff;
+            transform: scale(1.05);
+        }
 
-    /* SVG Icon styling */
-    .responsive-link-portal .icon-wrapper svg {
-      width: 24px;
-      height: 24px;
-      stroke: currentColor;
-      stroke-width: 2;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
+        /* SVG Icon styling */
+        .icon-wrapper svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
 
-    /* Text Styling */
-    .responsive-link-portal .card-text {
-      position: relative;
-      z-index: 1;
-    }
+        /* Text Styling */
+        .card-text {
+            position: relative;
+            z-index: 1;
+        }
 
-    .responsive-link-portal .card-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin: 0 0 4px 0;
-      letter-spacing: -0.02em;
-    }
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 4px;
+            letter-spacing: -0.02em;
+        }
 
-    .responsive-link-portal .card-desc {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin: 0;
-      line-height: 1.4;
-    }
-  </style>
+        .card-desc {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
 
-  <!-- Link 1: About Me -->
-  <a href="/p/about-us.html" class="link-card">
-    <div class="icon-wrapper">
-      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    <div class="fancy-links-container">
+
+        <!-- Link 1: About Me -->
+        <a href="about.html" class="link-card">
+            <div class="icon-wrapper">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+            <div class="card-text">
+                <h3 class="card-title">About Me</h3>
+                <p class="card-desc">Learn more about the person behind the tools.</p>
+            </div>
+        </a>
+
+        <!-- Link 2: Contact Me -->
+        <a href="contact.html" class="link-card">
+            <div class="icon-wrapper">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </div>
+            <div class="card-text">
+                <h3 class="card-title">Contact Me</h3>
+                <p class="card-desc">Get in touch for inquiries or feedback.</p>
+            </div>
+        </a>
+
+        <!-- Link 3: Disclaimer -->
+        <a href="disclaimer.html" class="link-card">
+            <div class="icon-wrapper">
+                <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </div>
+            <div class="card-text">
+                <h3 class="card-title">Disclaimer</h3>
+                <p class="card-desc">Important information about our content.</p>
+            </div>
+        </a>
+
+        <!-- Link 4: Privacy Policy -->
+        <a href="privacy.html" class="link-card">
+            <div class="icon-wrapper">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <div class="card-text">
+                <h3 class="card-title">Privacy Policy</h3>
+                <p class="card-desc">How we handle and protect your data.</p>
+            </div>
+        </a>
+
     </div>
-    <div class="card-text">
-      <h3 class="card-title">About Me</h3>
-      <p class="card-desc">Learn more about the person behind the tools.</p>
-    </div>
-  </a>
 
-  <!-- Link 2: Contact Me -->
-  <a href="/p/contact-us.html" class="link-card">
-    <div class="icon-wrapper">
-      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-    </div>
-    <div class="card-text">
-      <h3 class="card-title">Contact Me</h3>
-      <p class="card-desc">Get in touch for inquiries or feedback.</p>
-    </div>
-  </a>
-
-  <!-- Link 3: Disclaimer -->
-  <a href="/p/disclaimer.html" class="link-card">
-    <div class="icon-wrapper">
-      <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-    </div>
-    <div class="card-text">
-      <h3 class="card-title">Disclaimer</h3>
-      <p class="card-desc">Important information about our content.</p>
-    </div>
-  </a>
-
-  <!-- Link 4: Privacy Policy -->
-  <a href="/p/privacy-policy.html" class="link-card">
-    <div class="icon-wrapper">
-      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-    </div>
-    <div class="card-text">
-      <h3 class="card-title">Privacy Policy</h3>
-      <p class="card-desc">How we handle and protect your data.</p>
-    </div>
-  </a>
-
-</div>
+</body>
+</html>
