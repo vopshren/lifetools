@@ -19,6 +19,19 @@
       /* Dark gradient background to make the glass pop */
       background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
       border-radius: 20px;
+      
+      /* Safety for mobile */
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden; 
+    }
+
+    /* Apply box-sizing to all children */
+    .fancy-links-container *,
+    .fancy-links-container *::before,
+    .fancy-links-container *::after {
+      box-sizing: border-box;
     }
 
     /* The Link Card */
@@ -28,8 +41,9 @@
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      width: 100%;
-      max-width: 220px;
+      
+      /* Default to full width for mobile safety */
+      width: 100%; 
       padding: 24px;
       background: var(--bg-glass);
       border: 1px solid var(--border-glass);
@@ -39,7 +53,6 @@
       -webkit-backdrop-filter: blur(12px);
       transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
       overflow: hidden;
-      box-sizing: border-box;
     }
 
     /* Glowing effect on hover */
@@ -119,16 +132,21 @@
       line-height: 1.4;
     }
 
-    /* Responsive: 2 columns on mobile, 4 on desktop */
+    /* --- RESPONSIVE LAYOUT FIX --- */
+    
+    /* 2 Columns on Tablets (600px and up) */
     @media (min-width: 600px) {
       .fancy-links-container a.link-card {
-        width: calc(50% - 16px); /* 2 columns */
+        /* Subtracting 8px accounts for half the 16px gap */
+        width: calc(50% - 8px); 
       }
     }
+    
+    /* 4 Columns on Desktops (900px and up) */
     @media (min-width: 900px) {
       .fancy-links-container a.link-card {
-        width: calc(25% - 16px); /* 4 columns */
-        max-width: none;
+        /* Subtracting 12px accounts for spacing across 4 columns */
+        width: calc(25% - 12px); 
       }
     }
   </style>
@@ -136,7 +154,6 @@
   <!-- Link 1: About Me -->
   <a href="/p/about-us.html" class="link-card">
     <div class="icon-wrapper">
-      <!-- User Icon -->
       <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
     </div>
     <div class="card-text">
@@ -148,7 +165,6 @@
   <!-- Link 2: Contact Me -->
   <a href="/p/contact-us.html" class="link-card">
     <div class="icon-wrapper">
-      <!-- Mail Icon -->
       <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
     </div>
     <div class="card-text">
@@ -160,7 +176,6 @@
   <!-- Link 3: Disclaimer -->
   <a href="/p/disclaimer.html" class="link-card">
     <div class="icon-wrapper">
-      <!-- Alert Icon -->
       <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
     </div>
     <div class="card-text">
@@ -172,7 +187,6 @@
   <!-- Link 4: Privacy Policy -->
   <a href="/p/privacy-policy.html" class="link-card">
     <div class="icon-wrapper">
-      <!-- Shield Icon -->
       <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
     </div>
     <div class="card-text">
